@@ -1,0 +1,8 @@
+﻿<Window x:Class="ExamSchedulerApp.ClassroomLayoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Oturma Düzeni" Height="600" Width="800">
+    <ScrollViewer>
+        <WrapPanel x:Name="seatPanel" Margin="10"/>
+    </ScrollViewer>
+</Window>

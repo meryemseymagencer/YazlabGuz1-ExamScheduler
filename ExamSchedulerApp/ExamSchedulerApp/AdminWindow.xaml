@@ -1,0 +1,262 @@
+﻿<Window x:Class="ExamSchedulerApp.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Paneli"
+        Height="700"
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        FontFamily="Inter, Calibri, Arial">
+
+    <Window.Resources>
+        <!-- Tüm stiller CoordinatorWindow'dakiyle aynı -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE2E8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,4,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#C4959C"/>
+                    <Setter Property="BorderThickness" Value="1.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#C4959C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B3848C"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#A2737C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#8B4557"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#7A3A4A"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#692F3D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE2E8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AlternatingRowBackground" Value="#FAFBFC"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="ColumnHeaderHeight" Value="42"/>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Border" Background="Transparent" BorderThickness="0" Padding="20,12" Margin="0,0,4,0">
+                            <ContentPresenter x:Name="ContentSite" ContentSource="Header" 
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="White"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,3"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#C4959C"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="False">
+                                <Setter Property="Foreground" Value="#6C757D"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#F1F3F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#212529"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- ADMIN PANEL ANA İÇERİK -->
+    <Grid>
+        <TabControl x:Name="AdminTabs">
+            <!-- 🧍‍♂️ Kullanıcı Yönetimi -->
+            <TabItem Header="Kullanıcı Yönetimi">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="350"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Sol Panel - Kullanıcı Ekleme -->
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <Border Background="White" CornerRadius="8" Padding="16" 
+                                    BorderBrush="#E9ECEF" BorderThickness="1" Height="514" Width="330">
+                                <StackPanel>
+                                    <TextBlock Text="Yeni Kullanıcı Ekle" FontSize="16" FontWeight="SemiBold" 
+                                             Foreground="#212529" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Koordinatör bilgilerini giriniz" FontSize="11" 
+                                             Foreground="#6C757D" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="E-posta" FontSize="12" Foreground="#495057" Margin="0,3,0,4"/>
+                                    <TextBox x:Name="txtEmail" Style="{StaticResource ModernTextBox}"/>
+
+                                    <TextBlock Text="Şifre" FontSize="12" Foreground="#495057" Margin="0,3,0,4"/>
+                                    <PasswordBox x:Name="txtPassword" Height="38" Margin="0,4,0,12"/>
+
+                                    <TextBlock Text="Bölüm Seç" FontSize="12" Foreground="#495057" Margin="0,3,0,4"/>
+                                    <ComboBox x:Name="cmbDepartment" Height="38" Margin="0,4,0,12"/>
+
+                                    <Button Content="Kullanıcı Ekle" Click="BtnAddUser_Click" 
+                                            Style="{StaticResource PrimaryButton}" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Sağ Panel - Kullanıcı Listesi -->
+                        <StackPanel Grid.Column="1">
+                            <Border Background="White" CornerRadius="8" Padding="16" 
+            BorderBrush="#E9ECEF" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="Kayıtlı Kullanıcılar" FontSize="16" FontWeight="SemiBold" 
+                     Foreground="#212529" Margin="0,0,0,10"/>
+
+                                    <!--  Doğru DataGrid yapısı -->
+                                    <DataGrid x:Name="dgUsers"
+                      AutoGenerateColumns="False"
+                      Style="{StaticResource ModernDataGrid}"
+                      IsReadOnly="True"
+                      Height="400"
+                      SelectionChanged="dgUsers_SelectionChanged">
+
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding UserID}" Width="60"/>
+                                            <DataGridTextColumn Header="E-posta" Binding="{Binding Email}" Width="220"/>
+                                            <DataGridTextColumn Header="Rol" Binding="{Binding Role}" Width="100"/>
+                                            <DataGridTextColumn Header="Bölüm" Binding="{Binding DepartmentName}" Width="180"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+
+                                    <!--  Butonlar DataGrid’in dışında  -->
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                        <Button Content="Sil" Width="90" Height="34" Margin="0,0,8,0"
+                        Style="{StaticResource PrimaryButton}" Click="BtnDeleteUser_Click"/>
+                                        <Button Content="Güncelle" Width="110" Height="34"
+                        Style="{StaticResource SecondaryButton}" Click="BtnUpdateUser_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Bölüm Yönetimi">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Sol Panel: Yeni Bölüm Ekleme -->
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <Border Background="White" CornerRadius="8" Padding="16" 
+                        BorderBrush="#E9ECEF" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="Yeni Bölüm Ekle" FontSize="16" FontWeight="SemiBold" 
+                                 Foreground="#212529" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Bölüm Adı" FontSize="12" Foreground="#495057" Margin="0,3,0,4"/>
+                                    <TextBox x:Name="txtNewDepartment" Style="{StaticResource ModernTextBox}"/>
+
+                                    <Button Content="Bölüm Ekle" Click="BtnAddDepartment_Click" 
+                                Style="{StaticResource PrimaryButton}" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Sağ Panel: Bölüm Listesi -->
+                        <StackPanel Grid.Column="1">
+                            <Border Background="White" CornerRadius="8" Padding="16" 
+                        BorderBrush="#E9ECEF" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="Kayıtlı Bölümler" FontSize="16" FontWeight="SemiBold" 
+                                 Foreground="#212529" Margin="0,0,0,10"/>
+                                    <DataGrid x:Name="dgDepartments" AutoGenerateColumns="False" 
+                                  IsReadOnly="True" Style="{StaticResource ModernDataGrid}" Height="400"
+                                  SelectionChanged="dgDepartments_SelectionChanged">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding DepartmentID}" Width="80"/>
+                                            <DataGridTextColumn Header="Bölüm Adı" Binding="{Binding DepartmentName}" Width="300"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                        <Button Content="Sil" Width="90" Height="34" Margin="0,0,8,0"
+                                    Style="{StaticResource SecondaryButton}" Click="BtnDeleteDepartment_Click"/>
+                                        <Button Content="Güncelle" Width="110" Height="34"
+                                    Style="{StaticResource PrimaryButton}" Click="BtnUpdateDepartment_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
