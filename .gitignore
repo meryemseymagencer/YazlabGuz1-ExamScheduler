@@ -1,0 +1,32 @@
+# -------------------------
+# Visual Studio / WPF için .gitignore
+# -------------------------
+
+# Derleme klasörleri
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio geçici dosyaları
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.log
+
+# Paketler ve cache
+packages/
+*.nupkg
+*.cache/
+*.pdb
+
+# Test sonuçları
+TestResults/
+
+# Yayın klasörleri
+Publish/
