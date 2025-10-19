@@ -2,7 +2,7 @@
 
 
 
-\# Yazlab-1: Dinamik Sınav Takvimi Oluşturma Sistemi
+# Yazlab-1: Dinamik Sınav Takvimi Oluşturma Sistemi
 
 
 
@@ -16,15 +16,15 @@ Amaç, bölümlere ait \*\*dersler, öğrenciler, öğretim üyeleri ve derslikl
 
 
 
-\## Teknolojiler
+## Teknolojiler
 
-\- C# (.NET WPF)
+- C# (.NET WPF)
 
-\- Microsoft SQL Server
+- Microsoft SQL Server
 
-\- ExcelDataReader kütüphanesi
+- ExcelDataReader kütüphanesi
 
-\- Modern WPF UI tasarımı
+- Modern WPF UI tasarımı
 
 
 
@@ -32,29 +32,29 @@ Amaç, bölümlere ait \*\*dersler, öğrenciler, öğretim üyeleri ve derslikl
 
 
 
-\## Özellikler
+## Özellikler
 
-\- Kullanıcı rolleri: \*\*Admin\*\* ve \*\*Bölüm Koordinatörü\*\*
+- Kullanıcı rolleri: \*\*Admin\*\* ve \*\*Bölüm Koordinatörü\*\*
 
-\- Derslik ekleme / düzenleme / silme
+- Derslik ekleme / düzenleme / silme
 
-\- Excel’den ders ve öğrenci listesi yükleme
+- Excel’den ders ve öğrenci listesi yükleme
 
-\- Sınav programı otomatik oluşturma
+- Sınav programı otomatik oluşturma
 
-\- Oturma planı görselleştirme
+- Oturma planı görselleştirme
 
-\- PDF / Excel çıktı alma
+- PDF / Excel çıktı alma
 
 ---
 
 
 
-\##  Geliştirici
+##  Geliştirici
 
-\*\*Meryem Şeyma Gençer\*\*  📧 seymabetul90@gmail.com 
+**Meryem Şeyma Gençer**  📧 seymabetul90@gmail.com 
 
-\*\*Ecesu Yıldırım\*\* 📧 ecesuyildirim55@gmail.com
+**Ecesu Yıldırım** 📧 ecesuyildirim55@gmail.com
 
 
 
