@@ -8,7 +8,7 @@
 
 Bu proje, Kocaeli Üniversitesi Bilgisayar Mühendisliği Yazılım Laboratuvarı I dersi kapsamında geliştirilmiştir.  
 
-Amaç, bölümlere ait dersler, öğrenciler, öğretim üyeleri ve derslikler dikkate alınarak *\*otomatik sınav programı*\* oluşturabilen bir masaüstü uygulaması geliştirmektir.
+Amaç, bölümlere ait dersler, öğrenciler, öğretim üyeleri ve derslikler dikkate alınarak **otomatik sınav programı** oluşturabilen bir masaüstü uygulaması geliştirmektir.
 
 
 
